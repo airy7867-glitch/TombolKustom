@@ -1,0 +1,9 @@
+{
+  "Name": "Tombol Kustom",
+  "Author": "Kamu",
+  "Version": "1.0.0",
+  "Description": "Tombol layar yang menekan tombol keyboard. Cocok untuk Android.",
+  "UniqueID": "Kamu.TombolKustom",
+  "EntryDll": "TombolKustom.dll",
+  "MinimumApiVersion": "4.0.0"
+}
