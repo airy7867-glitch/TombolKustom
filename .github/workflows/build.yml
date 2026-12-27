@@ -1,0 +1,38 @@
+
+name: Build TombolKustom
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Get reference assemblies
+        run: git clone --depth 1 https://github.com/StardewModders/mod-reference-assemblies.git refs
+
+      - name: Build mod
+        run: dotnet build TombolKustom.csproj -c Release -p:GamePath="$GITHUB_WORKSPACE/refs" -p:EnableModDeploy=false -p:EnableModZip=false
+
+      - name: Prepare artifact
+        run: |
+          mkdir -p out/TombolKustom
+          cp manifest.json out/TombolKustom/
+          cp bin/Release/net6.0/TombolKustom.dll out/TombolKustom/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TombolKustom
+          path: out/
+          if-no-files-found: error
+          
