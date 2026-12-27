@@ -7,7 +7,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: unzip -o TombolKustom-source.zip
+      - run: unzip -o '*.zip'
       - run: git clone --depth 1 https://github.com/StardewModders/mod-reference-assemblies refs
       - run: dotnet build TombolKustom -c Release -p:GamePath=$PWD/refs -p:EnableModDeploy=false -p:EnableModZip=false
       - run: mkdir -p out/TombolKustom && cp TombolKustom/manifest.json TombolKustom/bin/Release/net6.0/TombolKustom.dll out/TombolKustom/
